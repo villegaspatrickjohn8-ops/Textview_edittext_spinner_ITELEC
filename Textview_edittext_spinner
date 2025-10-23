@@ -1,0 +1,46 @@
+package com.example.countryselector
+
+import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Spinner
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val spinner: Spinner = findViewById(R.id.countrySpinner)
+
+        // List of countries
+        val countries = listOf("Philippines", "China", "Korea", "Japan", "North America")
+
+        // Adapter for Spinner
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            countries
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+
+        // Handle Spinner selection
+        spinner.setOnItemSelectedListener(object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: android.widget.AdapterView<*>,
+                view: android.view.View,
+                position: Int,
+                id: Long
+            ) {
+                val selectedCountry = parent.getItemAtPosition(position).toString()
+                Toast.makeText(this@MainActivity, "You selected: $selectedCountry", Toast.LENGTH_SHORT).show()
+            }
+
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>) {
+                // Do nothing
+            }
+        })
+    }
+}
